@@ -1,0 +1,15 @@
+INSERT INTO departments (id, name) VALUES
+  ('10000000-0000-4000-8000-000000000001', 'General Medicine'),
+  ('10000000-0000-4000-8000-000000000002', 'Cardiology'),
+  ('10000000-0000-4000-8000-000000000003', 'Laboratory')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO patients (id, external_ref, given_name, family_name, date_of_birth) VALUES
+  ('20000000-0000-4000-8000-000000000001', 'SYN-PATIENT-001', 'Morgan', 'Lee', '1988-04-12'),
+  ('20000000-0000-4000-8000-000000000002', 'SYN-PATIENT-002', 'Samira', 'Patel', '1975-09-23')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO providers (id, department_id, given_name, family_name, role) VALUES
+  ('30000000-0000-4000-8000-000000000001', '10000000-0000-4000-8000-000000000001', 'Alex', 'Morgan', 'doctor'),
+  ('30000000-0000-4000-8000-000000000002', '10000000-0000-4000-8000-000000000003', 'Taylor', 'Chen', 'lab')
+ON CONFLICT (id) DO NOTHING;
